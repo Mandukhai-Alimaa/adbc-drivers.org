@@ -1,4 +1,12 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "fonttools[woff]",
+#   "Pillow",
+#   "pyyaml",
+# ]
+# ///
 """Generate Open Graph images for Jekyll blog posts.
 
 Reads post front matter (title, date) and renders a branded 1200x630 PNG

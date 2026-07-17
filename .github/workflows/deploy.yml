@@ -3,10 +3,11 @@ name: Deploy Website
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: "pages"
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -15,26 +16,21 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Generate OG images
-        run: |
-          pip install -r scripts/requirements.txt
-          python scripts/generate_og_images.py
+      - uses: astral-sh/setup-uv@v8.3.2
       - name: Build site
         run: |
           bundle exec jekyll build
       - name: Upload built site as artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -47,4 +43,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

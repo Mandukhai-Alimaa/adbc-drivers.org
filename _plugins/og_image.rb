@@ -8,7 +8,7 @@ Jekyll::Hooks.register :site, :after_init do |site|
   script = File.join(site.source, "scripts", "generate_og_images.py")
   if File.exist?(script)
     Jekyll.logger.info "OG Images:", "Generating..."
-    system("python3", script) or Jekyll.logger.warn("OG Images:", "Generation failed")
+    system("uv", "run", script) or Jekyll.logger.warn("OG Images:", "Generation failed")
   end
 end
 
